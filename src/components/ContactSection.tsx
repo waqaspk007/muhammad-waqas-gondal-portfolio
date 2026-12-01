@@ -77,10 +77,38 @@ export function ContactSection({ prefilledSubject }: ContactSectionProps) {
     return Object.keys(nextErrors).length === 0;
   };
 
-  const handleSubmit = (event: FormEvent) => {
+    const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     if (!validate()) return;
-    setSubmitted(true);
+
+    try {
+      const response = await fetch('https://web3forms.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: '35f65df0-7b2d-4265-bf33-ed265795223d',
+          subject: `New Portfolio Inquiry from ${form.fullName}`,
+          from_name: 'Muhammad Waqas Portfolio',
+          name: form.fullName,
+          organization: form.organization,
+          email: form.email,
+          scope: form.scope,
+          message: form.message,
+        }),
+      });
+
+      const result = await response.json();
+      if (result.success) {
+        setSubmitted(true);
+      } else {
+        alert('Submission failed. Please email waqas.akash@gmail.com directly.');
+      }
+    } catch {
+      alert('Network error. Please email waqas.akash@gmail.com directly.');
+    }
   };
 
   const handleReset = () => {
