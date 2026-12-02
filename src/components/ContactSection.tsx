@@ -268,7 +268,7 @@ export function ContactSection({ prefilledSubject }: ContactSectionProps) {
                       href={`mailto:${EXECUTIVE_PROFILE.email}?subject=${encodeURIComponent(
                         `Executive Consultation: ${form.scope}`
                       )}&body=${encodeURIComponent(
-                        `Name: ${form.fullName}\nOrganization:${form.organization || 'N/A'}\nEmail: ${form.email}\n\n${form.message}`
+                        `Name: ${form.fullName}\nOrganization: ${form.organization || 'N/A'}\nEmail: ${form.email}\n\n${form.message}`
                       )}`}
                       className="inline-flex items-center gap-2 rounded-md bg-[#D97706] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-amber-600 whitespace-nowrap"
                     >
@@ -295,4 +295,125 @@ export function ContactSection({ prefilledSubject }: ContactSectionProps) {
 
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="fullName" className="block text-xs font-medium text-slate-
+                      <label htmlFor="fullName" className="block text-xs font-medium text-slate-300">
+                        Full Name *
+                      </label>
+                      <input
+                        id="fullName"
+                        name="fullName"
+                        type="text"
+                        value={form.fullName}
+                        onChange={(e) => {
+                          setForm((prev) => ({ ...prev, fullName: e.target.value }));
+                          if (errors.fullName) setErrors((prev) => ({ ...prev, fullName: undefined }));
+                        }}
+                        placeholder="e.g., Tariq Mahmood"
+                        className="mt-1.5 w-full rounded-md border border-slate-700 bg-[#0F172A] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#D97706] focus:outline-none"
+                      />
+                      {errors.fullName && (
+                        <p className="mt-1 text-xs text-amber-400">{errors.fullName}</p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label htmlFor="organization" className="block text-xs font-medium text-slate-300">
+                        Organization / Role
+                      </label>
+                      <input
+                        id="organization"
+                        name="organization"
+                        type="text"
+                        value={form.organization}
+                        onChange={(e) =>
+                          setForm((prev) => ({ ...prev, organization: e.target.value }))
+                        }
+                        placeholder="e.g., Director, Agro Commodities"
+                        className="mt-1.5 w-full rounded-md border border-slate-700 bg-[#0F172A] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#D97706] focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div>
+                      <label htmlFor="email" className="block text-xs font-medium text-slate-300">
+                        Business Email *
+                      </label>
+                      <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        value={form.email}
+                        onChange={(e) => {
+                          setForm((prev) => ({ ...prev, email: e.target.value }));
+                          if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
+                        }}
+                        placeholder="name@company.com"
+                        className="mt-1.5 w-full rounded-md border border-slate-700 bg-[#0F172A] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#D97706] focus:outline-none"
+                      />
+                      {errors.email && (
+                        <p className="mt-1 text-xs text-amber-400">{errors.email}</p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label htmlFor="scope" className="block text-xs font-medium text-slate-300">
+                        Mandate / Focus Area
+                      </label>
+                      <select
+                        id="scope"
+                        name="scope"
+                        value={form.scope}
+                        onChange={(e) => setForm((prev) => ({ ...prev, scope: e.target.value }))}
+                        className="mt-1.5 w-full rounded-md border border-slate-700 bg-[#0F172A] px-3.5 py-2.5 text-sm text-white focus:border-[#D97706] focus:outline-none"
+                      >
+                        {SCOPES.map((item) => (
+                          <option key={item} value={item}>
+                            {item}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label htmlFor="message" className="block text-xs font-medium text-slate-300">
+                      Operational Brief &amp; Objectives *
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      rows={4}
+                      value={form.message}
+                      onChange={(e) => {
+                        setForm((prev) => ({ ...prev, message: e.target.value }));
+                        if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
+                      }}
+                      placeholder="Outline your operational challenge, geography, or leadership timeline..."
+                      className="mt-1.5 w-full rounded-md border border-slate-700 bg-[#0F172A] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#D97706] focus:outline-none"
+                    />
+                    {errors.message && (
+                      <p className="mt-1 text-xs text-amber-400">{errors.message}</p>
+                    )}
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+                    <span className="text-xs text-slate-400">
+                      All executive inquiries are treated in strict confidence.
+                    </span>
+                    <button
+                      type="submit"
+                      className="inline-flex items-center gap-2 rounded-md bg-[#D97706] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-amber-600 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    >
+                      <span>Submit Consultation Request</span>
+                      <Send className="h-4 w-4" />
+                    </button>
+                  </div>
+                </form>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
