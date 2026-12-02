@@ -50,48 +50,18 @@ export function ContactSection({ prefilledSubject }: ContactSectionProps) {
     }
   }, [prefilledSubject]);
 
-  const handleCopy = async (text: string, field: 'email' | 'phone') => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedField(field);
-      setTimeout(() => setCopiedField(null), 2000);
-    } catch {
-      // Clipboard fallback ignored silently if blocked in iframe
-    }
-  };
-
-  const validate = (): boolean => {
-    const nextErrors: Partial<Record<keyof FormState, string>> = {};
-    if (!form.fullName.trim()) {
-      nextErrors.fullName = 'Please enter your full name.';
-    }
-    if (!form.email.trim()) {
-      nextErrors.email = 'Please enter a valid business email.';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
-      nextErrors.email = 'Please check the email format.';
-    }
-    if (!form.message.trim() || form.message.trim().length < 15) {
-      nextErrors.message = 'Please share a brief overview of your operational mandate (min. 15 characters).';
-    }
-    setErrors(nextErrors);
-    return Object.keys(nextErrors).length === 0;
-  };
-
-    const handleSubmit = async (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     if (!validate()) return;
 
     try {
-      const response = await fetch('https://web3forms.com', {
+      await fetch('PASTE_YOUR_WEB_APP_URL_HERE', {
         method: 'POST',
+        mode: 'no-cors',
         headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
+          'Content-Type': 'text/plain;charset=utf-8',
         },
         body: JSON.stringify({
-          access_key: '35f65df0-7b2d-4265-bf33-ed265795223d',
-          subject: `New Portfolio Inquiry from ${form.fullName}`,
-          from_name: 'Muhammad Waqas Portfolio',
           name: form.fullName,
           organization: form.organization,
           email: form.email,
@@ -99,6 +69,19 @@ export function ContactSection({ prefilledSubject }: ContactSectionProps) {
           message: form.message,
         }),
       });
+
+      setSubmitted(true);
+    } catch {
+      const mailtoBody = encodeURIComponent(
+        `Name: ${form.fullName}\nOrganization: ${form.organization}\nEmail: ${form.email}\nFocus Area: ${form.scope}\n\n${form.message}`
+      );
+      window.location.href = `mailto:waqas.akash@://gmail.com{encodeURIComponent(
+        `Portfolio Inquiry from ${form.fullName}`
+      )}&body=${mailtoBody}`;
+    }
+  };
+
+  });
 
       const result = await response.json();
       if (result.success) {
