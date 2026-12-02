@@ -213,7 +213,7 @@ export default function App() {
                     {EXECUTIVE_PROFILE.title} · {EXECUTIVE_PROFILE.regions}
                   </p>
 
-                  <h1 className="mt-4 text-[clamp(2.25rem,3.8vw,3.5rem)] font-bold leading-[1.1] tracking-tight text-[#0F172A] text-balance">
+                  <h1 className="mt-4 text-[clamp(2.25rem,3.8vw,2.5rem)] font-bold leading-[1.1] tracking-tight text-[#0F172A] text-balance">
                     Driving Operational Excellence, P&amp;L Optimization &amp; Scalable Growth.
                   </h1>
 
