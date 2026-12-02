@@ -55,7 +55,7 @@ export function ContactSection({ prefilledSubject }: ContactSectionProps) {
     if (!validate()) return;
 
     try {
-      await fetch('PASTE_YOUR_WEB_APP_URL_HERE', {
+      await fetch('https://script.google.com/macros/s/AKfycbxDNVt15HcHjck-VWEc6XwDdHpxUv-mKLha545-Fw-9clIlluYrJXBhYmuroNPSOipV/exec', {
         method: 'POST',
         mode: 'no-cors',
         headers: {
