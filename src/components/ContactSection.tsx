@@ -50,37 +50,52 @@ export function ContactSection({ prefilledSubject }: ContactSectionProps) {
     }
   }, [prefilledSubject]);
 
-  const handleCopy = async (text: string, field: 'email' | 'phone') => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedField(field);
-      setTimeout(() => setCopiedField(null), 2000);
-    } catch {
-      // Clipboard fallback ignored silently if blocked in iframe
-    }
-  };
-
   const validate = (): boolean => {
     const nextErrors: Partial<Record<keyof FormState, string>> = {};
+
     if (!form.fullName.trim()) {
       nextErrors.fullName = 'Please enter your full name.';
     }
+
     if (!form.email.trim()) {
-      nextErrors.email = 'Please enter a valid business email.';
+      nextErrors.email = 'Please enter your business email.';
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
-      nextErrors.email = 'Please check the email format.';
+      nextErrors.email = 'Please enter a valid email address.';
     }
-    if (!form.message.trim() || form.message.trim().length < 15) {
-      nextErrors.message = 'Please share a brief overview of your operational mandate (min. 15 characters).';
+
+    if (!form.message.trim()) {
+      nextErrors.message = 'Please enter your operational brief or objectives.';
     }
+
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
+  };
+
+  const handleCopy = async (value: string, field: 'email' | 'phone') => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopiedField(field);
+      setTimeout(() => setCopiedField(null), 2000);
+    } catch {
+      setCopiedField(null);
+    }
+  };
+
+  const buildMailtoHref = () => {
+    const recipientEmail = EXECUTIVE_PROFILE.email || 'waqas.akash@gmail.com';
+    const subject = encodeURIComponent(`Portfolio Inquiry: ${form.scope} - ${form.fullName}`);
+    const body = encodeURIComponent(
+      `Name: ${form.fullName}\nOrganization / Role: ${form.organization || 'N/A'}\nEmail: ${form.email}\nMandate / Focus Area: ${form.scope}\n\n${form.message}`
+    );
+    return `mailto:${recipientEmail}?subject=${subject}&body=${body}`;
   };
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
     if (!validate()) return;
+
     setSubmitted(true);
+    window.location.href = buildMailtoHref();
   };
 
   const handleReset = () => {
@@ -222,25 +237,23 @@ export function ContactSection({ prefilledSubject }: ContactSectionProps) {
                     <Check className="h-6 w-6" />
                   </div>
                   <h3 className="mt-4 text-xl font-bold text-white">
-                    Consultation Inquiry Recorded
+                    Direct Email Draft Ready
                   </h3>
                   <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-300">
-                    Thank you, <span className="font-semibold text-white">{form.fullName}</span>. Your
-                    inquiry regarding <span className="text-amber-300">{form.scope}</span> has been
-                    prepared. For immediate executive scheduling, you may also send directly via your
-                    mail client below.
+                    Thank you, <span className="font-semibold text-white">{form.fullName}</span>. Please
+                    send your inquiry directly to{' '}
+                    <span className="font-semibold text-amber-300">
+                      {EXECUTIVE_PROFILE.email || 'waqas.akash@gmail.com'}
+                    </span>{' '}
+                    using your email client or the button below.
                   </p>
                   <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                     <a
-                      href={`mailto:${EXECUTIVE_PROFILE.email}?subject=${encodeURIComponent(
-                        `Executive Consultation: ${form.scope}`
-                      )}&body=${encodeURIComponent(
-                        `Name: ${form.fullName}\nOrganization: ${form.organization || 'N/A'}\nEmail: ${form.email}\n\n${form.message}`
-                      )}`}
+                      href={buildMailtoHref()}
                       className="inline-flex items-center gap-2 rounded-md bg-[#D97706] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-amber-600 whitespace-nowrap"
                     >
                       <Mail className="h-4 w-4" />
-                      <span>Open in Email Client</span>
+                      <span>Send Direct Email to waqas.akash@gmail.com</span>
                     </a>
                     <button
                       type="button"
@@ -256,7 +269,7 @@ export function ContactSection({ prefilledSubject }: ContactSectionProps) {
                   <div>
                     <h3 className="text-lg font-semibold text-white">Executive Inquiry Form</h3>
                     <p className="mt-1 text-xs text-slate-400">
-                      Direct correspondence to Muhammad Waqas · Typical response within 1 business day.
+                      Opens a direct email draft to waqas.akash@gmail.com · Typical response within 1 business day.
                     </p>
                   </div>
 
